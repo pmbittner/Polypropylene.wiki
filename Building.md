@@ -24,10 +24,10 @@ To link your project against Polyproplene, you need to:
 - Add Polypropylene's `include/` directory to your includes.
   In CMake this can be done with `include_directories(path/to/Polypropylene/include)`.
 - Link your library against `polypropylene.a` / `polypropylene.lib`, depending on your compiler.
-  In CMake this can be done with target_link_libraries(yourprogramtarget polypropylene).
+  In CMake this can be done with `target_link_libraries(yourprogramtarget polypropylene)`.
 
 We do not provide any find scripts so far.
 Choose the way that works best for you to locate Polypropylene in your file system.
-Fore example, Polypropylene can directly be included into your project's CMakeLists.txt (`add_subdirectory(Polypropylene)`) by using symlinks or git submodules.
+For example, Polypropylene can directly be included into your project's `CMakeLists.txt` (`add_subdirectory(Polypropylene)`) by using symlinks or git submodules.
 
 [1]: https://github.com/nlohmann/json
