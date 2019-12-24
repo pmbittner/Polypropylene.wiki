@@ -1,6 +1,6 @@
 Polypropylene is a pure CMake project.
-As it does not depend on any third-party software, building Polypropylene does not require a custom configuration or setup.
-The default CMake workflow should be sufficient to build when you are in the project's root directory:
+As it does not depend on any third-party software, building follows the straightforward cmake workflow.
+When you are in the project's root directory, run the following commands to build:
 ```
 mkdir build
 cd build
