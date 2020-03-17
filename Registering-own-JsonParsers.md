@@ -1,0 +1,32 @@
+For parsing your own types, you have to specialise the `TryParser` class.
+For example, if you want to parse `Chocolate`:
+
+    template<>
+    class TryParser<nlohmann::json, Chocolate> {
+    public:
+        PAX_NODISCARD static Chocolate tryParse(const nlohmann::json & j);
+    };
+
+and then in your source file
+
+    Chocolate TryParser<nlohmann::json, Chocolate>::tryParse(const nlohmann::json & j) {
+        float cacao = j["cacaopercentage"];
+        return Chocolate(cacao);
+    }
+
+Don't forget to include you specialisation wherever your type should be able to be parsed.
+For instance, you could include it together with Polypropylene at the begin of your program.
+
+If your type should be usable by the reflection system for creating prefabs from json files, you have to register a `IJsonFieldWriter` for your type in the `JsonFieldWriterRegister` you use for your prefabs ([see pizza example](https://github.com/PaulAtTUBS/Polypropylene/blob/master/examples/pizza/main.cpp)).
+`IJsonFieldWriters` can read and write `nlohmann::json` objects from and to [`Fields`](https://github.com/PaulAtTUBS/Polypropylene/blob/master/include/polypropylene/reflection/Field.h), which are used for prefab loading and writing.
+
+The default `JsonFieldWriter<T>` reuses the `TryParser` for parsing `nlohmann::json` objects.
+So to enable `Chocolate` serialisation for properties do the following:
+
+    JsonFieldWriterRegister writerRegister;
+    JsonEntityPrefab<Pizza>::initialize(writerRegister);
+    
+    JsonFieldWriter<Chocolate> chocoWriter;
+    writerRegister.registerWriter(paxtypeid(Chocolate), &chocoWriter);
+
+For writing your own types back to json, `JsonFieldWriter<T>` uses the `<<` operator for writing to `ostreams` so far. If you have a better idea, please let me know.
