@@ -5,8 +5,10 @@ For example, if you want to parse `Chocolate`:
 ```C++
 #include <polypropylene/serialisation/json/JsonParser.h>
 
+// Put this into a header file.
 PAX_DECLARE_JSONPARSER_FOR(Chocolate)
 
+// Put this into a source file.
 PAX_IMPLEMENT_JSONPARSER_FOR(Chocolate) {
     // access the json object with under the name 'json'
     float cacao = json["cacaopercentage"];
