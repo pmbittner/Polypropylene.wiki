@@ -45,8 +45,8 @@ Chocolate PAX::TryParser<nlohmann::json, Chocolate>::tryParse(const nlohmann::js
 </p>
 </details>
 
-Don't forget to include you specialisation wherever your type should be able to be parsed.
-For instance, you could include it together with Polypropylene at the begin of your program.
+Don't forget to include your parser wherever your type should be able to be parsed.
+For instance, you could include it together with _Polypropylene_ at the begin of your program.
 
 If your type (e.g., `Chocolate`) should be usable by the reflection system for creating prefabs from json files, you have to register a `IJsonFieldWriter` for your type in the `JsonFieldWriterRegister` you use for your prefabs ([see pizza example](https://github.com/PaulAtTUBS/Polypropylene/blob/master/examples/pizza/main.cpp)).
 `IJsonFieldWriters` can read and write `nlohmann::json` objects from and to [`Fields`](https://github.com/PaulAtTUBS/Polypropylene/blob/master/include/polypropylene/reflection/Field.h), which are used for prefab loading and writing.
