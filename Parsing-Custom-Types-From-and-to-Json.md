@@ -19,11 +19,15 @@ PAX_IMPLEMENT_JSONPARSER_FOR(Chocolate) {
 Make sure to use these macros outside of any namespaces.
 You may want to declare the parser (`PAX_DECLARE_JSONPARSER_FOR`) in a header file and implement it (`PAX_IMPLEMENT_JSONPARSER_FOR`) in a source file.
 The macros are defined in [JsonParser.h](https://github.com/pmbittner/Polypropylene/blob/master/include/polypropylene/serialisation/json/JsonParser.h).
-The above example will expand to the following:
+
+<details><summary>
+<em>Click here to see what the above macros expand to.</em></summary>
+<p>
 
 ```C++
 #include <polypropylene/serialisation/json/JsonParser.h>
 
+// Expansion of PAX_DECLARE_JSONPARSER_FOR(Chocolate)
 namespace PAX {
     template<>
     class TryParser<nlohmann::json, Chocolate> {
@@ -32,11 +36,14 @@ namespace PAX {
     };
 }
 
+// Expansion of PAX_IMPLEMENT_JSONPARSER_FOR(Chocolate)
 Chocolate PAX::TryParser<nlohmann::json, Chocolate>::tryParse(const nlohmann::json & json) {
     float cacao = j["cacaopercentage"];
     return Chocolate(cacao);
 }
 ```
+</p>
+</details>
 
 Don't forget to include you specialisation wherever your type should be able to be parsed.
 For instance, you could include it together with Polypropylene at the begin of your program.
