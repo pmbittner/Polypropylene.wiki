@@ -45,7 +45,7 @@ You may want to declare the parser (`PAX_DECLARE_JSONPARSER_FOR`) in a header fi
 The macros are defined in [JsonParser.h](https://github.com/pmbittner/Polypropylene/blob/master/include/polypropylene/serialisation/json/JsonParser.h).
 
 Don't forget to include your parser wherever your type should be able to be parsed.
-For instance, you could include it together with _Polypropylene_ at the begin of your program.
+For example, you could include it together with `Polypropylene.h` at the begin of your program.
 
 You can use your parser directly or trough the general interface:
 
