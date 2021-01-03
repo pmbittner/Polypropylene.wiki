@@ -10,8 +10,8 @@ PAX_DECLARE_JSONPARSER_FOR(Chocolate)
 
 // Put this into a source file.
 PAX_IMPLEMENT_JSONPARSER_FOR(Chocolate) {
-    // access the json object with under the name 'json'
-    float cacao = json["cacaopercentage"];
+    // access the json object under the name 'json'
+    float cacao = json["cacao_percentage"];
     return Chocolate(cacao);
 }
 ```
